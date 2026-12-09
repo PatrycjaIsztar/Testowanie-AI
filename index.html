@@ -1,0 +1,114 @@
+<!doctype html>
+<html lang="pl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#11101d">
+  <title>Smart Home Control Center</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="sidebar" id="sidebar">
+      <div class="brand">
+        <div class="brand-icon">⌂</div>
+        <div><strong>SMART HOME</strong><small>CONTROL CENTER</small></div>
+      </div>
+      <nav>
+        <button class="nav-link active" data-page="home"><span>▦</span> Panel główny</button>
+        <button class="nav-link" data-page="lights"><span>☼</span> Oświetlenie</button>
+        <button class="nav-link" data-page="gate"><span>⌑</span> Brama / garaż</button>
+        <button class="nav-link" data-page="remote"><span>▣</span> Pilot TV</button>
+        <button class="nav-link" data-page="devices"><span>⌘</span> Urządzenia</button>
+        <button class="nav-link" data-page="automation"><span>◷</span> Automatyzacje</button>
+        <button class="nav-link" data-page="settings"><span>⚙</span> Ustawienia</button>
+      </nav>
+      <div class="sidebar-bottom">
+        <div class="online-dot"></div><span>Tryb demonstracyjny</span>
+        <small>Wszystkie urządzenia są symulowane</small>
+      </div>
+    </aside>
+
+    <main class="main">
+      <header class="topbar">
+        <button class="mobile-menu" id="menuBtn" aria-label="Otwórz menu">☰</button>
+        <div><div class="eyebrow">TWOJE CENTRUM DOWODZENIA</div><h1 id="pageTitle">Dzień dobry! 👋</h1></div>
+        <div class="top-actions"><span class="network"><i></i> Lokalna sieć</span><div class="avatar">SH</div></div>
+      </header>
+
+      <section class="page active" id="page-home">
+        <div class="hero">
+          <div class="hero-copy"><span class="pill">DOM • STATUS ONLINE</span><h2>Wszystko pod<br><em>kontrolą.</em></h2><p>Zarządzaj swoim domem z jednego miejsca.</p></div>
+          <div class="hero-house">⌂</div>
+          <div class="hero-meta"><span>⌁</span> Dom • Tryb komfortowy</div>
+        </div>
+        <div class="stats-grid">
+          <article class="stat-card"><div class="stat-icon purple">⌂</div><div><small>Status domu</small><strong>Wszystko w porządku</strong><span class="good">● System aktywny</span></div></article>
+          <article class="stat-card"><div class="stat-icon blue">♨</div><div><small>Temperatura</small><strong>21,5°C</strong><span class="muted">W salonie</span></div></article>
+          <article class="stat-card"><div class="stat-icon cyan">◌</div><div><small>Wilgotność</small><strong>48%</strong><span class="muted">Optymalna</span></div></article>
+          <article class="stat-card"><div class="stat-icon green">◇</div><div><small>Bezpieczeństwo</small><strong>W domu</strong><span class="good">● Czuwanie aktywne</span></div></article>
+        </div>
+        <div class="section-heading"><div><span class="eyebrow">SZYBKI DOSTĘP</span><h2>Twoje urządzenia</h2></div><span class="subtle">Stan demonstracyjny</span></div>
+        <div class="device-grid">
+          <article class="device-card"><div class="card-top"><span class="device-symbol yellow">☼</span><span class="tag">OŚWIETLENIE</span></div><h3>Światła w domu</h3><p id="lightsSummary">2 z 4 pomieszczeń włączone</p><button class="text-button" data-go="lights">Zarządzaj światłem <b>→</b></button></article>
+          <article class="device-card"><div class="card-top"><span class="device-symbol blue">⌑</span><span class="tag">WJAZD</span></div><h3>Brama wjazdowa</h3><p id="gateSummary">Aktualnie zamknięta</p><button class="text-button" data-go="gate">Otwórz panel bramy <b>→</b></button></article>
+          <article class="device-card"><div class="card-top"><span class="device-symbol purple">▣</span><span class="tag">ROZRYWKA</span></div><h3>Telewizor i dekoder</h3><p>Android TV / Google TV</p><button class="text-button" data-go="remote">Otwórz pilot <b>→</b></button></article>
+          <article class="device-card"><div class="card-top"><span class="device-symbol green">⌘</span><span class="tag">AGD</span></div><h3>Urządzenia domowe</h3><p>3 urządzenia w podglądzie</p><button class="text-button" data-go="devices">Zobacz urządzenia <b>→</b></button></article>
+        </div>
+        <div class="bottom-grid">
+          <article class="panel"><div class="panel-heading"><div><span class="eyebrow">AKTYWNOŚĆ</span><h3>Ostatnie zdarzenia</h3></div><span class="live">NA ŻYWO</span></div><div class="event-list" id="events"><div class="event"><span class="event-icon">☼</span><div><b>Salon – światło</b><small>Włączone • przed chwilą</small></div></div><div class="event"><span class="event-icon">▣</span><div><b>Panel Smart Home</b><small>Uruchomiono tryb demonstracyjny</small></div></div><div class="event"><span class="event-icon">⌑</span><div><b>Brama wjazdowa</b><small>Zamknięta • dzisiaj</small></div></div></div></article>
+          <article class="panel comfort"><span class="eyebrow">SUGEROWANA SCENA</span><h3>Wieczorny relaks</h3><p>Przyciemnij światła i przygotuj salon na odpoczynek.</p><button class="primary-btn" id="sceneBtn">Uruchom scenę <span>✦</span></button></article>
+        </div>
+      </section>
+
+      <section class="page" id="page-lights">
+        <div class="section-heading"><div><span class="eyebrow">STEROWANIE POMIESZCZENIAMI</span><h2>Oświetlenie</h2><p class="muted">Zmieniaj stan i jasność każdego światła.</p></div><button class="secondary-btn" id="allLights">Wyłącz wszystkie</button></div>
+        <div class="room-grid" id="roomGrid"></div>
+      </section>
+
+      <section class="page" id="page-gate">
+        <div class="section-heading"><div><span class="eyebrow">WJAZD NA POSESJĘ</span><h2>Brama i garaż</h2><p class="muted">Panel demonstracyjny sterowania dostępem.</p></div></div>
+        <div class="gate-layout"><article class="gate-visual"><div class="gate-art">▥ ▥</div><span class="pill" id="gatePill">● ZAMKNIĘTA</span><h3 id="gateState">Brama jest zamknięta</h3><p>Ostatnia zmiana: <span id="gateTime">—</span></p></article><article class="panel gate-controls"><span class="eyebrow">STEROWANIE</span><h3>Brama wjazdowa</h3><p class="muted">W wersji demonstracyjnej przyciski zmieniają wyłącznie stan na ekranie.</p><button class="primary-btn wide" id="gateToggle">Otwórz bramę</button><button class="secondary-btn wide" id="gateStop">Zatrzymaj</button><div class="warning">⚠️ Nie podłączaj tego panelu do prawdziwej bramy bez zabezpieczeń, autoryzacji i kontroli stanu urządzenia.</div></article></div>
+      </section>
+
+      <section class="page" id="page-remote">
+        <div class="section-heading"><div><span class="eyebrow">CENTRUM ROZRYWKI</span><h2>Pilot telewizora</h2><p class="muted">Uniwersalny układ demonstracyjny dla Android TV / Google TV.</p></div><span class="tag">T-MOBILE • MODEL DO POTWIERDZENIA</span></div>
+        <div class="remote-layout"><article class="panel remote-panel"><div class="remote-top"><div><span class="eyebrow">WIRTUALNY PILOT</span><h3>Android TV / Google TV</h3></div><span class="connection"><i></i> Symulacja</span></div><div class="remote-screen"><div class="screen-logo">▶</div><b id="remoteDisplay">Gotowy do działania</b><small>Przyciski nie wysyłają komend do dekodera</small></div>
+          <div class="remote-power"><button class="round-btn power" data-command="Zasilanie">⏻</button></div>
+          <div class="dpad"><button class="dpad-up" data-command="Góra">▲</button><button class="dpad-left" data-command="Lewo">◀</button><button class="dpad-ok" data-command="OK">OK</button><button class="dpad-right" data-command="Prawo">▶</button><button class="dpad-down" data-command="Dół">▼</button></div>
+          <div class="remote-actions"><button data-command="Wstecz">↶<small>Wstecz</small></button><button data-command="Home">⌂<small>Home</small></button><button data-command="Menu">☷<small>Menu</small></button><button data-command="Ustawienia">⚙<small>Ustawienia</small></button></div>
+          <div class="volume-row"><button data-command="Głośność −">−</button><span>🔊 GŁOŚNOŚĆ</span><button data-command="Głośność +">+</button></div>
+          <div class="channel-row"><button data-command="Kanał −">CH −</button><button data-command="Kanał +">CH +</button></div>
+        </article><aside class="panel remote-info"><span class="eyebrow">KOLEJNY ETAP</span><h3>Podłączymy prawdziwy dekoder</h3><p>Aby ustalić, czy pilot może sterować Twoim urządzeniem przez Wi-Fi, potrzebujemy dokładnego modelu dekodera T-Mobile.</p><ul><li>sprawdzimy obsługę Android TV Remote</li><li>zweryfikujemy dostępność sterowania w sieci lokalnej</li><li>dobierzemy bezpieczny sposób parowania</li></ul><div class="info-note">Wskazówka: model zwykle znajdziesz na naklejce na spodzie dekodera albo w Ustawienia → Informacje.</div></aside></div>
+      </section>
+
+      <section class="page" id="page-devices">
+        <div class="section-heading"><div><span class="eyebrow">TWOJA SIEĆ DOMOWA</span><h2>Urządzenia</h2><p class="muted">Przykładowa lista sprzętów podłączonych do domu.</p></div></div>
+        <div class="device-list">
+          <div class="list-row"><span class="list-icon purple">▣</span><div><b>Dekoder T-Mobile</b><small>Android TV / Google TV • salon</small></div><span class="tag">DO POŁĄCZENIA</span></div>
+          <div class="list-row"><span class="list-icon blue">▤</span><div><b>Telewizor</b><small>Smart TV • salon</small></div><span class="status-on">● Online – symulacja</span></div>
+          <div class="list-row"><span class="list-icon green">◉</span><div><b>Robot sprzątający</b><small>Urządzenie AGD • parter</small></div><span class="status-on">● Gotowy – symulacja</span></div>
+          <div class="list-row"><span class="list-icon yellow">♨</span><div><b>Oczyszczacz powietrza</b><small>Salon</small></div><span class="status-off">● Offline – symulacja</span></div>
+          <div class="list-row"><span class="list-icon cyan">☼</span><div><b>Oświetlenie Wi-Fi</b><small>4 punkty świetlne</small></div><span class="status-on">● Online – symulacja</span></div>
+        </div>
+      </section>
+
+      <section class="page" id="page-automation">
+        <div class="section-heading"><div><span class="eyebrow">DOM, KTÓRY REAGUJE</span><h2>Automatyzacje</h2><p class="muted">Przykładowe reguły – przełączniki działają lokalnie w demonstracji.</p></div></div>
+        <div class="automation-list">
+          <div class="list-row"><span class="list-icon yellow">☼</span><div><b>Poranne światło</b><small>Codziennie o 07:00 • kuchnia</small></div><label class="switch"><input type="checkbox" checked><span></span></label></div>
+          <div class="list-row"><span class="list-icon blue">⌑</span><div><b>Nocne zamknięcie</b><small>Codziennie o 22:00 • brama</small></div><label class="switch"><input type="checkbox" checked><span></span></label></div>
+          <div class="list-row"><span class="list-icon purple">♨</span><div><b>Tryb oszczędny</b><small>Gdy nikogo nie ma w domu</small></div><label class="switch"><input type="checkbox"><span></span></label></div>
+        </div>
+      </section>
+
+      <section class="page" id="page-settings">
+        <div class="section-heading"><div><span class="eyebrow">KONFIGURACJA</span><h2>Ustawienia</h2><p class="muted">Informacje o lokalnej wersji aplikacji.</p></div></div>
+        <div class="panel settings-panel"><div class="setting-row"><div><b>Wersja aplikacji</b><small>Smart Home Control Center 1.0.0</small></div><span class="tag">DEMO</span></div><div class="setting-row"><div><b>Adres dostępu</b><small>Adres laptopa w sieci lokalnej + port 3000</small></div><span class="status-on">Lokalnie</span></div><div class="setting-row"><div><b>Przechowywanie</b><small>Stan demonstracyjny zapisuje się w przeglądarce</small></div><span class="status-on">LocalStorage</span></div><div class="setting-row"><div><b>Integracje sprzętowe</b><small>Nie skonfigurowano jeszcze prawdziwych urządzeń</small></div><span class="tag">NIEAKTYWNE</span></div></div>
+      </section>
+      <footer>SMART HOME CONTROL CENTER <span>•</span> Wersja demonstracyjna 1.0</footer>
+    </main>
+  </div>
+  <script src="app.js"></script>
+</body>
+</html>
